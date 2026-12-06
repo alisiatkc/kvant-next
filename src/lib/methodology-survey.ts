@@ -46,7 +46,10 @@ export type SurveyRecord = Omit<SurveyInput, "participantCode"> & {
   createdAt: string;
   paired: boolean;
 };
-const API = process.env.NEXT_PUBLIC_API_URL || "";
+const API =
+  process.env.NEXT_PUBLIC_RESEARCH_API_URL ||
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://kkuklrodrhfwxfvnvcgk.supabase.co/functions/v1/research-api";
 export const surveyMode = API
   ? "server"
   : process.env.NEXT_PUBLIC_DEMO_MODE === "true"
@@ -118,6 +121,18 @@ export async function submitSurvey(
     });
   localStorage.setItem(KEY, JSON.stringify(records));
   return { id: input.submissionId };
+}
+
+export async function saveDemoProgress(
+  submissionId: string,
+  state: Record<string, unknown>,
+  completed: boolean,
+): Promise<void> {
+  await request("saveDemoProgress", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ submissionId, state, completed }),
+  });
 }
 export async function getSurveys(): Promise<SurveyRecord[]> {
   if (API) {
