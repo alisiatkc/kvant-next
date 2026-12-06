@@ -31,7 +31,7 @@ function validate(input) {
     )
   )
     throw Error("Неизвестные поля анкеты");
-  if (input.instrumentVersion !== "4.0" || !["T0", "T1"].includes(input.stage))
+  if (input.instrumentVersion !== "4.1" || !["T0", "T1"].includes(input.stage))
     throw Error("Неверная версия или этап");
   if (input.consentConfirmed !== true)
     throw Error("Необходимо согласие на участие");
