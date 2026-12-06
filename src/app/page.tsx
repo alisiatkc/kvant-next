@@ -1,5 +1,6 @@
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
+import type { CSSProperties } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import {
   Box, Calendar, Zap, MapPin, Globe, Mail, MessageCircle,
@@ -32,85 +33,13 @@ export default function HomePage() {
       <main>
 
         {/* ── HERO ─────────────────────────────────────────────────────────── */}
-        <section className="relative min-h-[92vh] flex items-center overflow-hidden bg-[#f5f7fb]">
+        <section className="relative overflow-hidden bg-[#f5f7fb] border-b border-black/[0.04]">
 
           {/* Animated background */}
           <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
 
-            {/* Morphing blobs — large coloured shapes that shift */}
-            <div className="blob-navy absolute w-[420px] h-[420px]"
-              style={{ top: '-100px', right: '-80px',
-                background: 'radial-gradient(circle at 38% 38%, rgba(43,59,107,0.26), rgba(79,106,208,0.06) 72%)',
-                filter: 'blur(55px)' }} />
-            <div className="blob-violet absolute w-[320px] h-[320px]"
-              style={{ top: '38%', left: '-80px',
-                background: 'radial-gradient(circle at 55% 38%, rgba(76,29,149,0.22), rgba(139,92,246,0.05) 72%)',
-                filter: 'blur(45px)' }} />
-            <div className="blob-accent absolute w-[240px] h-[240px]"
-              style={{ bottom: '6%', right: '10%',
-                background: 'radial-gradient(circle at 42% 42%, rgba(76,29,149,0.18), rgba(43,59,107,0.05) 72%)',
-                filter: 'blur(38px)' }} />
-
-            {/* Concentric orbit system — anchored to right side */}
-            <div style={{ position: 'absolute', top: 'calc(50% - 170px)', right: '3%',
-              width: '340px', height: '340px' }}>
-
-              {/* Outer ring — navy, slow */}
-              <div className="orbit-slow" style={{ position: 'absolute', inset: 0,
-                borderRadius: '50%', border: '1.5px solid rgba(43,59,107,0.22)' }}>
-                <div style={{ position: 'absolute', top: '-5px', left: 'calc(50% - 5px)',
-                  width: '10px', height: '10px', borderRadius: '50%', background: '#2B3B6B',
-                  boxShadow: '0 0 12px rgba(43,59,107,0.9), 0 0 28px rgba(43,59,107,0.4)' }} />
-              </div>
-
-              {/* Middle ring — violet, medium reverse */}
-              <div className="orbit-med" style={{ position: 'absolute', inset: '65px',
-                borderRadius: '50%', border: '1.5px solid rgba(76,29,149,0.28)' }}>
-                <div style={{ position: 'absolute', top: '-4px', left: 'calc(50% - 4px)',
-                  width: '8px', height: '8px', borderRadius: '50%', background: '#4C1D95',
-                  boxShadow: '0 0 10px rgba(76,29,149,1), 0 0 22px rgba(76,29,149,0.45)' }} />
-              </div>
-
-              {/* Inner ring — navy, fast */}
-              <div className="orbit-fast" style={{ position: 'absolute', inset: '118px',
-                borderRadius: '50%', border: '1.5px solid rgba(43,59,107,0.35)' }}>
-                <div style={{ position: 'absolute', top: '-3px', left: 'calc(50% - 3px)',
-                  width: '6px', height: '6px', borderRadius: '50%', background: '#2B3B6B',
-                  boxShadow: '0 0 8px rgba(43,59,107,1), 0 0 18px rgba(43,59,107,0.6)' }} />
-              </div>
-
-              {/* Nucleus */}
-              <div style={{ position: 'absolute', top: 'calc(50% - 7px)', left: 'calc(50% - 7px)',
-                width: '14px', height: '14px', borderRadius: '50%',
-                background: 'radial-gradient(circle at 35% 35%, #7c6fd0, #2B3B6B)',
-                boxShadow: '0 0 18px rgba(76,29,149,0.7), 0 0 36px rgba(43,59,107,0.35)' }} />
-            </div>
-
-            {/* Scattered pulsing glow nodes */}
-            <div className="pulse-dot absolute w-3 h-3 rounded-full"
-              style={{ top: '18%', right: '34%', background: '#2B3B6B',
-                boxShadow: '0 0 0 5px rgba(43,59,107,0.12)' }} />
-            <div className="pulse-dot absolute w-2.5 h-2.5 rounded-full"
-              style={{ top: '62%', left: '10%', background: '#4C1D95',
-                boxShadow: '0 0 0 4px rgba(76,29,149,0.14)', animationDelay: '0.7s' }} />
-            <div className="pulse-dot absolute w-2 h-2 rounded-full"
-              style={{ top: '42%', left: '30%', background: '#2B3B6B',
-                boxShadow: '0 0 0 4px rgba(43,59,107,0.12)', animationDelay: '1.4s' }} />
-            <div className="pulse-dot absolute w-2.5 h-2.5 rounded-full"
-              style={{ bottom: '24%', right: '24%', background: '#4C1D95',
-                boxShadow: '0 0 0 5px rgba(76,29,149,0.12)', animationDelay: '2.1s' }} />
-            <div className="pulse-dot absolute w-2 h-2 rounded-full"
-              style={{ top: '74%', right: '42%', background: '#2B3B6B',
-                boxShadow: '0 0 0 3px rgba(43,59,107,0.15)', animationDelay: '0.4s' }} />
-            <div className="pulse-dot absolute w-2 h-2 rounded-full"
-              style={{ top: '26%', left: '18%', background: '#4C1D95',
-                boxShadow: '0 0 0 3px rgba(76,29,149,0.15)', animationDelay: '1.9s' }} />
-            <div className="pulse-dot absolute w-1.5 h-1.5 rounded-full"
-              style={{ top: '50%', right: '20%', background: '#4C1D95',
-                boxShadow: '0 0 0 3px rgba(76,29,149,0.12)', animationDelay: '0.9s' }} />
-
             {/* Grid texture */}
-            <svg className="absolute inset-0 w-full h-full opacity-[0.025]" xmlns="http://www.w3.org/2000/svg">
+            <svg className="absolute inset-0 w-full h-full opacity-[0.04]" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
                   <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2b3b6b" strokeWidth="1"/>
@@ -120,9 +49,10 @@ export default function HomePage() {
             </svg>
           </div>
 
-          <div className="container-kv relative z-10 py-20 min-[640px]:py-32">
-            {/* Badge */}
-            <div className="anim-fade-down mb-5 min-[640px]:mb-7">
+          <div className="container-kv relative z-10 py-14 min-[640px]:py-20 min-[1024px]:py-24">
+            <div className="grid min-[960px]:grid-cols-[minmax(0,1.25fr)_minmax(310px,0.75fr)] gap-12 min-[960px]:gap-16 items-center">
+              <div>
+            <div className="anim-fade-down mb-5">
               <span className="inline-flex items-center gap-2 bg-white border border-kv-border rounded-full px-4 min-[640px]:px-5 py-2 text-[0.7rem] min-[640px]:text-xs font-medium text-kv-blue shadow-card">
                 <span className="w-1.5 h-1.5 rounded-full bg-kv-blue inline-block flex-shrink-0" />
                 Педагогический технопарк «Кванториум им. К.Д. Ушинского» · РГПУ им. А.И. Герцена
@@ -130,12 +60,12 @@ export default function HomePage() {
             </div>
 
             {/* Headline */}
-            <h1 className="anim-fade-up anim-d1 text-[clamp(2.4rem,8vw,6rem)] font-semibold tracking-tight leading-[1.05] mb-5 min-[640px]:mb-6">
+            <h1 className="anim-fade-up anim-d1 text-[clamp(2.35rem,5.4vw,4.75rem)] font-semibold tracking-[-0.035em] leading-[1.02] mb-5 min-[640px]:mb-6 max-w-[820px]">
               Развивайте проекты<br />
               <span className="text-kv-blue">От идеи — до внедрения</span>
             </h1>
 
-            <p className="anim-fade-up anim-d2 text-base min-[640px]:text-[1.2rem] font-light text-kv-text mb-8 min-[640px]:mb-10 max-w-[600px] leading-relaxed">
+            <p className="anim-fade-up anim-d2 text-base min-[640px]:text-[1.08rem] text-kv-text mb-7 min-[640px]:mb-8 max-w-[610px] leading-relaxed">
               Цифровая образовательная среда для практики студентов: планируйте работу, взаимодействуйте с куратором, фиксируйте результаты и превращайте готовые решения в КОП.
             </p>
 
@@ -148,16 +78,37 @@ export default function HomePage() {
               </a>
             </div>
 
-            {/* Stats strip */}
-            <div className="anim-fade-up anim-d4 grid grid-cols-2 min-[600px]:grid-cols-4 gap-3 mt-10 min-[640px]:mt-16">
+              </div>
+
+              <div className="anim-scale-in anim-d2 hidden min-[720px]:block" aria-label="Проектный цикл: от идеи до внедрения">
+                <div className="project-orbit" aria-hidden="true">
+                  <div className="project-orbit-ring project-orbit-ring--outer"><span /></div>
+                  <div className="project-orbit-ring project-orbit-ring--inner"><span /></div>
+                  <div className="project-orbit-core">
+                    <span className="text-[0.65rem] uppercase tracking-[0.16em] text-kv-muted">Маршрут</span>
+                    <strong>Проект</strong>
+                    <small>команда + куратор</small>
+                  </div>
+                  <span className="project-orbit-label project-orbit-label--top">Замысел</span>
+                  <span className="project-orbit-label project-orbit-label--right">Апробация</span>
+                  <span className="project-orbit-label project-orbit-label--bottom">Результат</span>
+                  <span className="project-orbit-label project-orbit-label--left">Спринты</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Project route */}
+            <div className="anim-fade-up anim-d4 project-route mt-10 min-[640px]:mt-12">
               {statItems.map(({ value, label, color, bg }) => (
-                <div key={label} className="rounded-[1.25rem] min-[640px]:rounded-[1.5rem] px-4 min-[640px]:px-5 py-3 min-[640px]:py-4 border"
-                  style={{ background: bg, borderColor: `${color}22` }}>
-                  <span className="block text-[1.5rem] min-[640px]:text-[1.8rem] font-bold leading-none mb-1"
-                    style={{ color }}>{value}</span>
-                  <p className="text-kv-muted text-[0.65rem] min-[640px]:text-xs leading-tight">{label}</p>
+                <div key={label} className="project-route-step" style={{ '--stage-color': color, '--stage-bg': bg } as CSSProperties}>
+                  <span className="project-route-index" />
+                  <div>
+                    <strong>{value}</strong>
+                    <p>{label}</p>
+                  </div>
                 </div>
               ))}
+              <span className="project-route-runner" aria-hidden="true" />
             </div>
           </div>
         </section>
