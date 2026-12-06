@@ -4,7 +4,6 @@ import Link from "next/link";
 import { validate } from "../../../cloud-function/methodology-survey";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import SurveyInteractiveDemo from "@/components/SurveyInteractiveDemo";
 import {
   schema,
   visible,
@@ -319,15 +318,25 @@ export default function SurveyPage() {
                 </p>
               )}
               {stage === "T0" && (
-                <p className="mt-3 text-kv-text">
-                  Входное измерение завершено. Теперь можно познакомиться со средой: дальнейшие действия не изменят отправленные ответы.
-                </p>
+                <div className="mt-5 rounded-2xl border border-kv-border bg-kv-light p-5">
+                  <h3 className="text-lg font-semibold">Следующий шаг — учебная среда</h3>
+                  <p className="mt-2 leading-relaxed text-kv-text">
+                    Ответы T0 уже сохранены и не изменятся. Теперь откройте отдельную учебную среду, войдите с данными ниже и самостоятельно познакомьтесь с её возможностями.
+                  </p>
+                  <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+                    <div className="rounded-xl bg-white p-3"><dt className="text-kv-muted">Логин</dt><dd className="mt-1 font-mono font-semibold">trial-team</dd></div>
+                    <div className="rounded-xl bg-white p-3"><dt className="text-kv-muted">Пароль</dt><dd className="mt-1 font-mono font-semibold">practice2026</dd></div>
+                  </dl>
+                  <Link href={`/trial?submission=${encodeURIComponent(receipt)}`} className="btn-blue mt-5 inline-flex">
+                    Открыть учебную среду
+                  </Link>
+                  <p className="mt-4 text-xs leading-relaxed text-kv-muted">
+                    Это учебный аккаунт: действия сохраняются для анализа знакомства со средой, но не попадают в проекты реальных команд. T1 заполняется после завершения практики с тем же личным кодом.
+                  </p>
+                </div>
               )}
               {stage === "T1" && <p className="mt-3">Спасибо за участие</p>}
             </section>
-            {stage === "T0" && (
-              <SurveyInteractiveDemo submissionId={receipt} />
-            )}
           </div>
         ) : (
           <form
@@ -397,9 +406,9 @@ export default function SurveyPage() {
                   <span>
                     Я ознакомлен(а) с условиями и добровольно согласен(на)
                     участвовать в исследовании. После отправки анкеты мои
-                    ответы и учебные действия в интерактивной демонстрации
-                    будут сохранены в защищённом хранилище без имени и
-                    командного аккаунта.
+                    ответы будут сохранены в защищённом хранилище без имени и
+                    учётной записи команды. После T0 знакомство с учебной
+                    средой проходит отдельно.
                   </span>
                 </label>
               </section>
