@@ -33,7 +33,7 @@ export const schema = source as {
   >;
 };
 export type SurveyInput = {
-  instrumentVersion: "4.0";
+  instrumentVersion: "4.1";
   stage: Stage;
   participantCode: string;
   consentConfirmed: boolean;
