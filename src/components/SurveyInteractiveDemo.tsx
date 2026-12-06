@@ -149,7 +149,7 @@ export default function SurveyInteractiveDemo({ submissionId }: Props) {
             <Check className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-2xl font-semibold">Знакомство со средой завершено</h2>
+            <h2 className="text-2xl font-semibold">Учебный маршрут завершён</h2>
             <p className="mt-2 leading-relaxed text-kv-text">
               Вы прошли учебный сценарий. Во время практики эти же действия будут выполняться уже с данными вашей команды и реального проекта.
             </p>
@@ -284,7 +284,7 @@ export default function SurveyInteractiveDemo({ submissionId }: Props) {
     <section className="rounded-[1.5rem] border border-kv-border bg-white p-5 sm:p-8">
       <div className="mb-6 flex items-start gap-4">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-kv-light text-kv-blue"><MessageSquareText className="h-5 w-5" /></span>
-        <div><p className="text-sm font-medium text-kv-blue">Интерактивное знакомство</p><h2 className="text-2xl font-semibold">Попробуйте основные действия</h2><p className="mt-2 text-sm text-kv-muted">Учебные данные не попадут в реальные проекты.</p></div>
+        <div><p className="text-sm font-medium text-kv-blue">Учебная проектная среда</p><h2 className="text-2xl font-semibold">Попробуйте основные действия</h2><p className="mt-2 text-sm text-kv-muted">Работайте в своём темпе. Учебные данные не попадут в реальные проекты.</p></div>
       </div>
       <div className="mb-7 h-2 overflow-hidden rounded-full bg-kv-light"><div className="h-full bg-kv-blue transition-[width]" style={{ width: `${((step + 1) / 8) * 100}%` }} /></div>
       {screens[step]}
