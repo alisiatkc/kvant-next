@@ -516,7 +516,7 @@ test('student can ask a previous team a structured question', async () => {
 
 
 const {validate: validateSurvey, schema: surveySchema} = require('./methodology-survey')
-const sampleSurvey = (stage = 'T0', answers = {}) => ({instrumentVersion:'4.0',stage,participantCode:'ABC234',consentConfirmed:true,submissionId:'b54ef489-7d6c-47c0-a344-5917949b90d3',answers})
+const sampleSurvey = (stage = 'T0', answers = {}) => ({instrumentVersion:'4.1',stage,participantCode:'ABC234',consentConfirmed:true,submissionId:'b54ef489-7d6c-47c0-a344-5917949b90d3',answers})
 test('v4 preserves zero, uncertainty and omission and prunes novice history', () => {
   const result = validateSurvey(sampleSurvey('T0', {'V2':'none','V5':'own','V6':'0','V10.1':'NP','V10.2':'ZO'}))
   assert.deepEqual(result.answers, {'V2':'none','V10.1':'NP','V10.2':'ZO'})
@@ -548,7 +548,7 @@ test('v4 submits without team login and stores no raw code or account associatio
   const stored=calls[0].input
   assert.equal(stored.TableName,'methodology_surveys')
   assert.equal(stored.ConditionExpression,'attribute_not_exists(id)')
-  assert.equal(stored.Item.instrumentVersion,'4.0')
+  assert.equal(stored.Item.instrumentVersion,'4.1')
   assert.equal(stored.Item.participantCode,undefined)
   assert.equal(stored.Item.teamCode,undefined)
   assert.match(stored.Item.participantId,/^[a-f0-9]{64}$/)
@@ -577,9 +577,9 @@ test('v4 validates before writing and restricts reads to curator', async () => {
 })
 test('v4 curator export follows pagination and excludes internal hashes', async () => {
   let n=0
-  sendResult=()=>++n===1?{Items:[{id:'one',instrumentVersion:'4.0',payloadHash:'secret'}],LastEvaluatedKey:{id:'one'}}:{Items:[{id:'two',instrumentVersion:'4.0'},{id:'old',instrumentVersion:'3.0'}]}
+  sendResult=()=>++n===1?{Items:[{id:'one',instrumentVersion:'4.1',payloadHash:'secret'}],LastEvaluatedKey:{id:'one'}}:{Items:[{id:'two',instrumentVersion:'4.1'},{id:'old',instrumentVersion:'3.0'}]}
   const response=await handler(event('getHypothesisSurveys',undefined,'GET',curatorToken))
   assert.equal(response.statusCode,200)
-  assert.deepEqual(JSON.parse(response.body).surveys,[{id:'one',instrumentVersion:'4.0'},{id:'two',instrumentVersion:'4.0'}])
+  assert.deepEqual(JSON.parse(response.body).surveys,[{id:'one',instrumentVersion:'4.1'},{id:'two',instrumentVersion:'4.1'}])
   assert.deepEqual(calls[1].input.ExclusiveStartKey,{id:'one'})
 })

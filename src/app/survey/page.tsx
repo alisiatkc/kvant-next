@@ -4,6 +4,7 @@ import Link from "next/link";
 import { validate } from "../../../cloud-function/methodology-survey";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import SurveyInteractiveDemo from "@/components/SurveyInteractiveDemo";
 import {
   schema,
   visible,
@@ -224,7 +225,7 @@ export default function SurveyPage() {
     }
     try {
       validate({
-        instrumentVersion: "4.0",
+        instrumentVersion: "4.1",
         stage,
         participantCode: code,
         consentConfirmed: consent,
@@ -238,7 +239,7 @@ export default function SurveyPage() {
     setBusy(true);
     try {
       const r = await submitSurvey({
-        instrumentVersion: "4.0",
+        instrumentVersion: "4.1",
         stage,
         participantCode: code,
         consentConfirmed: consent,
@@ -267,7 +268,7 @@ export default function SurveyPage() {
           В кабинет
         </Link>
         <div className="mt-6 mb-7">
-          <p className="text-kv-blue text-sm">Исследование · версия 4.0</p>
+          <p className="text-kv-blue text-sm">Исследование · версия 4.1</p>
           <h1 className="text-3xl font-semibold mt-2">{schema.title}</h1>
           <p className="text-kv-muted mt-3">
             Индивидуальная анкета студентов педагогического технопарка
@@ -300,24 +301,34 @@ export default function SurveyPage() {
         {!ready ? (
           <p>Загрузка черновика…</p>
         ) : receipt ? (
-          <section className="bg-white rounded-[1.5rem] p-7 border border-kv-border">
-            <h2 className="text-2xl font-semibold">
-              {surveyMode === "demo"
-                ? "Сохранено в этом браузере"
-                : "Ответы приняты"}
-            </h2>
-            <p className="mt-4">
-              Этап: {stage}. Номер отправки:{" "}
-              <span className="break-all">{receipt}</span>
-            </p>
-            {code && (
-              <p className="mt-3">
-                Ваш код: <strong>{code}</strong>. Сохраните его для
-                сопоставления T0 и T1.
+          <div className="space-y-6">
+            <section className="bg-white rounded-[1.5rem] p-7 border border-kv-border">
+              <h2 className="text-2xl font-semibold">
+                {surveyMode === "demo"
+                  ? "Сохранено в этом браузере"
+                  : "Входные ответы приняты"}
+              </h2>
+              <p className="mt-4">
+                Этап: {stage}. Номер отправки:{" "}
+                <span className="break-all">{receipt}</span>
               </p>
+              {code && (
+                <p className="mt-3">
+                  Ваш код: <strong>{code}</strong>. Сохраните его для
+                  сопоставления T0 и T1 после практики.
+                </p>
+              )}
+              {stage === "T0" && (
+                <p className="mt-3 text-kv-text">
+                  Входное измерение завершено. Теперь можно познакомиться со средой: дальнейшие действия не изменят отправленные ответы.
+                </p>
+              )}
+              {stage === "T1" && <p className="mt-3">Спасибо за участие</p>}
+            </section>
+            {stage === "T0" && (
+              <SurveyInteractiveDemo storageKey={`kvant_t0_demo_${receipt}`} />
             )}
-            <p className="mt-3">Спасибо за участие</p>
-          </section>
+          </div>
         ) : (
           <form
             onSubmit={(e) => {

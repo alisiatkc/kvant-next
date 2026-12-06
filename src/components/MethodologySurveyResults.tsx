@@ -49,7 +49,7 @@ export default function MethodologySurveyResults() {
   ).length;
   return (
     <section className="bg-white rounded-[2rem] p-6 sm:p-10">
-      <p className="text-kv-blue text-sm">Анкета по гипотезе · версия 4.0</p>
+      <p className="text-kv-blue text-sm">Анкета по гипотезе · версия 4.1</p>
       <h2 className="text-2xl font-semibold mt-2">
         Взаимодействие в проектной работе: T0 / T1
       </h2>
