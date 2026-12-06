@@ -326,7 +326,7 @@ export default function SurveyPage() {
               {stage === "T1" && <p className="mt-3">Спасибо за участие</p>}
             </section>
             {stage === "T0" && (
-              <SurveyInteractiveDemo storageKey={`kvant_t0_demo_${receipt}`} />
+              <SurveyInteractiveDemo submissionId={receipt} />
             )}
           </div>
         ) : (
@@ -396,7 +396,10 @@ export default function SurveyPage() {
                   />
                   <span>
                     Я ознакомлен(а) с условиями и добровольно согласен(на)
-                    участвовать в исследовании.
+                    участвовать в исследовании. После отправки анкеты мои
+                    ответы и учебные действия в интерактивной демонстрации
+                    будут сохранены в защищённом хранилище без имени и
+                    командного аккаунта.
                   </span>
                 </label>
               </section>
