@@ -406,7 +406,7 @@ module.exports.handler = async function (event) {
       do {
         const page = await ddb.send(new ScanCommand({TableName: process.env.METHODOLOGY_TABLE || 'methodology_surveys', ...(cursor ? {ExclusiveStartKey:cursor} : {})}))
         for (const item of page.Items || []) {
-          if (item.instrumentVersion === '4.0') {
+          if (item.instrumentVersion === '4.1') {
             const {payloadHash, ...record} = item
             surveys.push(record)
           }
