@@ -57,6 +57,12 @@ function validate(input) {
   for (const q of list) {
     const v = source[q.id];
     if (
+      visible(q, source) &&
+      q.required &&
+      (v === undefined || v === "" || (Array.isArray(v) && !v.length))
+    )
+      throw Error(`Обязательный вопрос: ${q.id}`);
+    if (
       !visible(q, source) ||
       v === undefined ||
       v === "" ||
