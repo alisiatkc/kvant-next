@@ -99,6 +99,7 @@ export default function SurveyPage() {
       <fieldset key={q.id} className="border-b border-kv-border pb-7 mb-7">
         <legend className="font-semibold mb-3 leading-relaxed">
           {q.id.replace(/^V/, "В").replace(/^I/, "И")}. {q.label}
+          {q.required && <span className="ml-2 text-sm font-medium text-red-700">Обязательно</span>}
         </legend>
         {q.hint && <p className="text-sm text-kv-muted mb-3">{q.hint}</p>}
         {q.maxChoices && (
@@ -106,7 +107,18 @@ export default function SurveyPage() {
             Не более {q.maxChoices} вариантов.
           </p>
         )}
-        {q.options ? (
+        {q.options && q.options.length > 10 && q.kind === "single" ? (
+          <select
+            aria-label={q.label}
+            required={q.required}
+            className="input-kv max-w-2xl"
+            value={typeof value === "string" ? value : ""}
+            onChange={(e) => change(q.id, e.target.value)}
+          >
+            <option value="">Выберите подразделение</option>
+            {q.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+        ) : q.options ? (
           <div className="space-y-2">
             {q.options.map((o) => (
               <label
@@ -182,7 +194,7 @@ export default function SurveyPage() {
             }
           />
         )}
-        {value !== undefined && value !== "" && (
+        {!q.required && value !== undefined && value !== "" && (
           <button
             type="button"
             className="text-kv-blue text-sm underline mt-3"
@@ -283,19 +295,8 @@ export default function SurveyPage() {
               ? "Ответы будут переданы в хранилище исследования. Имя и учётная запись команды к анкете не прикрепляются."
               : "Сбор ответов ещё не настроен. Можно посмотреть форму, отправка недоступна."}
         </div>
-        <div className="flex flex-wrap gap-3 mb-6">
-          {(["T0", "T1"] as Stage[]).map((s) => (
-            <button
-              type="button"
-              key={s}
-              disabled={busy}
-              aria-pressed={stage === s}
-              onClick={() => load(s)}
-              className={`rounded-full px-5 py-3 border ${stage === s ? "bg-kv-blue text-white" : "bg-white"}`}
-            >
-              {s} · {schema.stages[s].title}
-            </button>
-          ))}
+        <div className="mb-6 inline-flex rounded-full border border-kv-border bg-white px-5 py-2 text-sm font-medium text-kv-blue">
+          {stage} · {form.title}
         </div>
         {!ready ? (
           <p>Загрузка черновика…</p>
@@ -305,7 +306,7 @@ export default function SurveyPage() {
               <h2 className="text-2xl font-semibold">
                 {surveyMode === "demo"
                   ? "Сохранено в этом браузере"
-                  : "Входные ответы приняты"}
+                  : stage === "T0" ? "Ответы T0 приняты" : "Ответы T1 приняты"}
               </h2>
               <p className="mt-4">
                 Этап: {stage}. Номер отправки:{" "}
@@ -318,22 +319,9 @@ export default function SurveyPage() {
                 </p>
               )}
               {stage === "T0" && (
-                <div className="mt-5 rounded-2xl border border-kv-border bg-kv-light p-5">
-                  <h3 className="text-lg font-semibold">Следующий шаг — учебная среда</h3>
-                  <p className="mt-2 leading-relaxed text-kv-text">
-                    Ответы T0 уже сохранены и не изменятся. Теперь откройте отдельную учебную среду, войдите с данными ниже и самостоятельно познакомьтесь с её возможностями.
-                  </p>
-                  <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-                    <div className="rounded-xl bg-white p-3"><dt className="text-kv-muted">Логин</dt><dd className="mt-1 font-mono font-semibold">trial-team</dd></div>
-                    <div className="rounded-xl bg-white p-3"><dt className="text-kv-muted">Пароль</dt><dd className="mt-1 font-mono font-semibold">practice2026</dd></div>
-                  </dl>
-                  <Link href={`/trial?submission=${encodeURIComponent(receipt)}`} className="btn-blue mt-5 inline-flex">
-                    Открыть учебную среду
-                  </Link>
-                  <p className="mt-4 text-xs leading-relaxed text-kv-muted">
-                    Это учебный аккаунт: действия сохраняются для анализа знакомства со средой, но не попадают в проекты реальных команд. T1 заполняется после завершения практики с тем же личным кодом.
-                  </p>
-                </div>
+                <p className="mt-4 leading-relaxed text-kv-text">
+                  Входное анкетирование завершено. Сохраните личный код. Ссылку на цифровую образовательную среду, логин и пароль Вам отдельно выдаст преподаватель.
+                </p>
               )}
               {stage === "T1" && <p className="mt-3">Спасибо за участие</p>}
             </section>
@@ -342,14 +330,25 @@ export default function SurveyPage() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              if (step > 0 && step <= form.sections.length) {
+                const missing = form.sections[step - 1].questions.find((q) => {
+                  if (!q.required || !visible(q, answers)) return false;
+                  const value = answers[q.id];
+                  return value === undefined || value === "" || (Array.isArray(value) && !value.length);
+                });
+                if (missing) {
+                  setError(`Ответьте на обязательный вопрос: ${missing.label}`);
+                  return;
+                }
+              }
               if (step < form.sections.length) setStep(step + 1);
               else void send();
             }}
             className="bg-white rounded-[1.5rem] p-5 sm:p-9 border border-kv-border"
           >
             <p className="text-sm text-kv-muted mb-3">
-              Шаг {step + 1} из {form.sections.length + 1} · вопросы можно
-              пропускать
+              Шаг {step + 1} из {form.sections.length + 1} · вопросы без отметки
+              «обязательно» можно пропускать
             </p>
             {step === 0 ? (
               <section>
@@ -407,8 +406,7 @@ export default function SurveyPage() {
                     Я ознакомлен(а) с условиями и добровольно согласен(на)
                     участвовать в исследовании. После отправки анкеты мои
                     ответы будут сохранены в защищённом хранилище без имени и
-                    учётной записи команды. После T0 знакомство с учебной
-                    средой проходит отдельно.
+                    учётной записи команды.
                   </span>
                 </label>
               </section>
