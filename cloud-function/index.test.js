@@ -516,10 +516,10 @@ test('student can ask a previous team a structured question', async () => {
 
 
 const {validate: validateSurvey, schema: surveySchema} = require('./methodology-survey')
-const sampleSurvey = (stage = 'T0', answers = {}) => ({instrumentVersion:'4.1',stage,participantCode:'ABC234',consentConfirmed:true,submissionId:'b54ef489-7d6c-47c0-a344-5917949b90d3',answers})
+const sampleSurvey = (stage = 'T0', answers = {}) => ({instrumentVersion:'4.1',stage,participantCode:'ABC234',consentConfirmed:true,submissionId:'b54ef489-7d6c-47c0-a344-5917949b90d3',answers:stage === 'T0' ? {'V1.institute':'pedagogy',...answers} : answers})
 test('v4 preserves zero, uncertainty and omission and prunes novice history', () => {
   const result = validateSurvey(sampleSurvey('T0', {'V2':'none','V5':'own','V6':'0','V10.1':'NP','V10.2':'ZO'}))
-  assert.deepEqual(result.answers, {'V2':'none','V10.1':'NP','V10.2':'ZO'})
+  assert.deepEqual(result.answers, {'V1.institute':'pedagogy','V2':'none','V10.1':'NP','V10.2':'ZO'})
   const final = validateSurvey(sampleSurvey('T1', {'I3':0,'I5.1':'0','I9.1':'NI'}))
   assert.deepEqual(final.answers, {'I3':0,'I5.1':'0','I9.1':'NI'})
 })
@@ -531,9 +531,10 @@ test('v4 rejects invalid codes, consent, limits, conflicting choices and ranges'
     sampleSurvey('T0',{'V8':['problem','result','tasks','time']}),
     sampleSurvey('T1',{'I3':8}), sampleSurvey('T1',{'I3':3,'I3.periodDays':2}),
     sampleSurvey('T1',{'I3.from':'2026-02-30'}), sampleSurvey('T1',{'I3': '0'}),
-    sampleSurvey('T0',{'unknown':'x'})
+    sampleSurvey('T0',{'unknown':'x'}), {...sampleSurvey('T0'),answers:{}}
   ]) assert.throws(()=>validateSurvey(input))
   assert.equal(validateSurvey({...sampleSurvey('T1'),participantCode:''}).participantCode,'')
+  assert.deepEqual(validateSurvey(sampleSurvey('T0',{'V4':['coordinate','tasks']})).answers.V4,['coordinate','tasks'])
 })
 test('v4 six paired statements have identical wording and response scales', () => {
   const qs = stage => surveySchema.stages[stage].sections.flatMap(s=>s.questions)

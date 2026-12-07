@@ -57,6 +57,7 @@ function validateSurvey(input: Record<string, any>) {
   const answers: Record<string, unknown> = {};
   for (const question of questions) {
     const value = input.answers[question.id];
+    if (visible(question, input.answers) && question.required && (value === undefined || value === "" || (Array.isArray(value) && !value.length))) throw new Error(`Обязательный вопрос: ${question.id}`);
     if (!visible(question, input.answers) || value === undefined || value === "" || (Array.isArray(value) && !value.length)) continue;
     if (question.kind === "single") {
       if (typeof value !== "string" || !question.options.some((option) => option.value === value)) throw new Error(`Неверный ответ: ${question.id}`);
