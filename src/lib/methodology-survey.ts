@@ -14,6 +14,7 @@ export type Question = {
   hint?: string;
   indicator?: string;
   pairedWith?: string;
+  required?: boolean;
   hideWhen?: { question: string; equals: string };
   showWhen?: { question: string; includes: string[] };
 };
